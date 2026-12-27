@@ -1,0 +1,43 @@
+spring:
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: never
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+  h2:
+    console:
+      enabled: true
+  ai:
+    openai:
+      api-key: 1111
+      chat:
+        options:
+          model: gpt-4o-mini
+      image:
+        options:
+          model: gpt-image-2.6-flare
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 1111
+            client-secret: 1111
+            scope:
+              - email
+              - profile
+
+jwt:
+  issuer: 1@naver.com
+  secret_key: study-springboot
+
+server:
+  port: 8081
